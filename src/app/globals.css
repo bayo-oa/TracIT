@@ -2,7 +2,8 @@
 
 /* SafeTrack design tokens: use as bg-navy, text-brand, bg-danger, etc. */
 @theme {
-  --color-navy: #0b1f3a;
+  --color-navy: #121e3a;
+  --color-brand-bright: #3b8bff;
   --color-brand: #1d5fd1;
   --color-mist: #f2f7fd;
   --color-ink: #14233b;

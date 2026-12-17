@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Sidebar } from "@/components/layout/Sidebar";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +10,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <div className="min-h-screen md:flex">
+          <Sidebar />
+          <main className="min-w-0 flex-1 p-4 pb-28 md:p-8">{children}</main>
+        </div>
+      </body>
     </html>
   );
 }
