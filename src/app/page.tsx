@@ -1,13 +1,12 @@
 import Link from "next/link";
-import { Clock, MapPin, ShieldCheck, Siren, Signal, Users } from "lucide-react";
+import { Clock, ShieldCheck, Siren, Users } from "lucide-react";
 import { Card } from "@/components/ui/Card";
+import { LocationPanel } from "@/components/location/LocationPanel";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { sampleActivity, sampleContacts, sampleUser } from "@/lib/sample-data";
 
 const stats = [
   { label: "System status", value: "Preview only", note: "Alerts cannot be sent yet", icon: ShieldCheck },
-  { label: "Current location", value: "Not tracking", note: "Last update: none", icon: MapPin },
-  { label: "GPS accuracy", value: "Unknown", note: "Waiting for Step 4", icon: Signal },
 ];
 
 function CardTitle({ icon: Icon, children }: { icon: typeof Users; children: React.ReactNode }) {
@@ -24,7 +23,7 @@ export default function Dashboard() {
     <>
       <PageHeader title={`Welcome, ${sampleUser.firstName}!`} subtitle="Your safety is our priority." />
       <p className="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm">
-        Prototype with sample names and activity. It cannot track you or send an alert.
+        Prototype with sample names and activity. Your location stays in this browser. It cannot send an alert.
         If you are in danger, call 112.
       </p>
 
@@ -40,12 +39,7 @@ export default function Dashboard() {
           </Card>
         ))}
 
-        <Card className="lg:col-span-2">
-          <CardTitle icon={MapPin}>Your live location</CardTitle>
-          <div className="mt-3 flex min-h-64 items-center justify-center rounded-xl bg-mist text-ink/70">
-            The map arrives in Step 4.
-          </div>
-        </Card>
+        <LocationPanel />
 
         <Card className="order-first flex flex-col items-center justify-center gap-3 text-center lg:order-none">
           <p className="text-2xl font-bold">No active emergency</p>
