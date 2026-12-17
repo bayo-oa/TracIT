@@ -31,6 +31,32 @@ export function LocationPanel() {
 
   return (
     <>
+      <Card>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-lg font-semibold">Your live location</h2>
+          <button
+            onClick={active ? stop : start}
+            className="rounded-lg bg-brand px-4 py-2 font-medium text-white focus-visible:outline-2"
+          >
+            {active ? "Stop tracking" : "Start tracking"}
+          </button>
+        </div>
+        <div aria-live="polite">
+          {warnings.map((w) => (
+            <p key={String(w)} className="mt-2 rounded-lg bg-amber-50 p-2 text-sm">{w}</p>
+          ))}
+        </div>
+        <div className="relative z-0 mt-3">
+          {position ? (
+            <LiveMap position={position} />
+          ) : (
+            <div className="flex h-72 xl:h-[32rem] items-center justify-center rounded-xl bg-mist p-4 text-center text-ink/70">
+              Press Start tracking and allow location access to see the map.
+            </div>
+          )}
+        </div>
+      </Card>
+      <div className="grid gap-4 md:grid-cols-2">
       <Card className="flex items-center gap-4">
         <MapPin className="size-9 shrink-0 text-brand" aria-hidden />
         <div>
@@ -50,32 +76,7 @@ export function LocationPanel() {
           <p className="text-xl font-bold">{position ? `± ${Math.round(position.accuracy)} m` : "Unknown"}</p>
         </div>
       </Card>
-
-      <Card className="lg:col-span-2 lg:row-start-2">
-        <div className="flex items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold">Your live location</h2>
-          <button
-            onClick={active ? stop : start}
-            className="rounded-lg bg-brand px-4 py-2 font-medium text-white focus-visible:outline-2"
-          >
-            {active ? "Stop tracking" : "Start tracking"}
-          </button>
-        </div>
-        <div aria-live="polite">
-          {warnings.map((w) => (
-            <p key={String(w)} className="mt-2 rounded-lg bg-amber-50 p-2 text-sm">{w}</p>
-          ))}
-        </div>
-        <div className="relative z-0 mt-3">
-          {position ? (
-            <LiveMap position={position} />
-          ) : (
-            <div className="flex h-72 items-center justify-center rounded-xl bg-mist p-4 text-center text-ink/70">
-              Press Start tracking and allow location access to see the map.
-            </div>
-          )}
-        </div>
-      </Card>
+      </div>
     </>
   );
 }

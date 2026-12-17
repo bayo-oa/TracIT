@@ -16,7 +16,7 @@ function Follow({ center }: { center: [number, number] }) {
 export default function LiveMap({ position }: { position: Position }) {
   const center: [number, number] = [position.latitude, position.longitude];
   return (
-    <MapContainer center={center} zoom={16} className="h-72 w-full rounded-xl">
+    <MapContainer center={center} zoom={16} className="h-72 xl:h-[32rem] w-full rounded-xl">
       <TileLayer
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
