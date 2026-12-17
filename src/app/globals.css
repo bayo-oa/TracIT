@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+/* SafeTrack design tokens: use as bg-navy, text-brand, bg-danger, etc. */
+@theme {
+  --color-navy: #0b1f3a;
+  --color-brand: #1d5fd1;
+  --color-mist: #f2f7fd;
+  --color-ink: #14233b;
+  --color-safe: #13804a;
+  --color-danger: #c81e2b;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
